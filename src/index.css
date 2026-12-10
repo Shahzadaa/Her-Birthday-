@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #FFF1F5;
+  --pink-baby: #F8C8DC;
+  --pink-blush: #FCE4EC;
+  --pink-rose: #EFA7C1;
+  --pink-dusty: #D989A9;
+  --pink-dark: #B85F83;
+  --text-main: #694657;
+  --text-secondary: #8A6174;
+  --card-bg: #FFFFFF;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --radius-card: 20px;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Romantic subtle animations */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.95);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-110px) translateX(14px) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scaleY(1.08) scaleX(0.94) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.93) scaleX(1.04) rotate(-2deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes smokeWisp {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-28px) scaleX(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes heartBeatSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.14);
+  }
+  40% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-candle-flicker {
+  transform-origin: center bottom;
+  animation: candleFlicker 1.4s ease-in-out infinite;
+}
+
+.animate-smoke-wisp {
+  animation: smokeWisp 1.6s ease-out forwards;
+}
+
+.animate-heart-beat {
+  animation: heartBeatSoft 2.4s ease-in-out infinite;
+}
+
+.animate-envelope-float {
+  animation: envelopeFloat 4s ease-in-out infinite;
+}
+
+/* 3D card flip helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Polaroid tape aesthetic */
+.washi-tape {
+  background: linear-gradient(
+    135deg,
+    rgba(248, 200, 220, 0.85) 0%,
+    rgba(239, 167, 193, 0.75) 100%
+  );
+  box-shadow: 0 1px 3px rgba(105, 70, 87, 0.12);
+}
+
+/* Respect reduced motion preferences and explicit reduced-motion mode */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-float-slow,
+  .animate-candle-flicker,
+  .animate-heart-beat,
+  .animate-envelope-float {
+    animation: none !important;
+  }
+}
+
+.reduced-motion html,
+.reduced-motion * {
+  scroll-behavior: auto !important;
+}
+
+.reduced-motion .animate-float-gentle,
+.reduced-motion .animate-float-slow,
+.reduced-motion .animate-candle-flicker,
+.reduced-motion .animate-heart-beat,
+.reduced-motion .animate-envelope-float {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}

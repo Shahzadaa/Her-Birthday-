@@ -1,0 +1,6 @@
+{
+  "name": "Made For You — Romantic Birthday Gift & Studio",
+  "description": "A personalized baby-pink romantic birthday experience with an integrated private editing dashboard and standalone HTML export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
